@@ -1,0 +1,49 @@
+-- Определяем таблицу для хранения информации о игроках
+local players = game:GetService("Players")
+local player = players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local head = character:WaitForChild("Head")
+
+-- Увеличиваем хитбоксы головы в 5 раз
+head.Size = head.Size * Vector3.new(5, 5, 5)
+
+-- Создаем GUI для меню
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.2, 0, 0.1, 0)
+frame.Position = UDim2.new(0.4, 0, 0.45, 0)
+frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+frame.Parent = screenGui
+
+local toggleEspButton = Instance.new("TextButton")
+toggleEspButton.Size = UDim2.new(1, 0, 1, 0)
+toggleEspButton.Position = UDim2.new(0, 0, 0, 0)
+toggleEspButton.Text = "Toggle ESP"
+toggleEspButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+toggleEspButton.Parent = frame
+
+-- Создаем функцию для ESP
+local function toggleEsp()
+    for _, otherPlayer in pairs(players:GetPlayers()) do
+        if otherPlayer ~= player then
+            local otherCharacter = otherPlayer.Character or otherPlayer.CharacterAdded:Wait()
+            local otherHead = otherCharacter:WaitForChild("Head")
+            local otherRootPart = otherCharacter:WaitForChild("HumanoidRootPart")
+
+            if toggleEspButton.Text == "Toggle ESP" then
+                otherHead.Transparency = 0.5
+                otherRootPart.Transparency = 0.5
+                toggleEspButton.Text = "Disable ESP"
+            else
+                otherHead.Transparency = 0
+                otherRootPart.Transparency = 0
+                toggleEspButton.Text = "Toggle ESP"
+            end
+        end
+    end
+end
+
+-- Обработчик события нажатия кнопки
+toggleEspButton.MouseButton1Click:Connect(toggleEsp)
