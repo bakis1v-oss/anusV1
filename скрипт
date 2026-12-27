@@ -32,7 +32,7 @@ local function toggleEsp()
             local otherHead = otherCharacter:WaitForChild("Head")
             local otherRootPart = otherCharacter:WaitForChild("HumanoidRootPart")
 
-            if toggleEspButton.Text == "Toggle ESP" then
+            if otherHead.Transparency == 0 then
                 otherHead.Transparency = 0.5
                 otherRootPart.Transparency = 0.5
                 toggleEspButton.Text = "Disable ESP"
